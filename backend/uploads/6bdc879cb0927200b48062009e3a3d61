@@ -1,0 +1,11 @@
+ Name,Brand,Batch,Stock,Price (?),Expiry
+Montelukast 10mg,Cipla,MON202411,130,28,21-09-2026
+Cefixime 200mg,Lupin,CEF202412,70,145,11-01-2026
+Telmisartan 40mg,Dr Reddy's,TEL202413,160,85,19-05-2027
+Rabeprazole 20mg,Sun Pharma,RAB202414,95,62,08-08-2026
+Diclofenac 50mg,Torrent,DIC202415,180,32,27-02-2027
+Clopidogrel 75mg,Zydus,CLO202416,100,120,14-11-2026
+Ofloxacin 200mg,Alkem,OFL202417,85,78,30-04-2026
+Vitamin D3 60000 IU,Mankind,VD3202418,210,40,09-12-2027
+Amlodipine 5mg,Abbott,AML202419,140,55,16-03-2027
+Domperidone 10mg,Micro Labs,DOM202420,75,25,05-07-2026

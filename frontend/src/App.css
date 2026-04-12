@@ -1,0 +1,66 @@
+
+
+:root {
+  --primary: #0D4C92;     
+  --secondary: #59C1BD;    
+  --soft: #A0E4CB;       
+  --mint: #CFF5E7;         
+
+  --text-main: #0D4C92;
+  --bg-main: #ffffff;
+}
+
+
+
+.dark {
+  --primary: #CFF5E7;      
+  --secondary: #59C1BD;
+  --soft: #A0E4CB;
+  --mint: #016B61;
+
+  --text-main: #ffffff;
+  --bg-main: #0B1A25;
+}
+
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-secondary {
+  color: var(--secondary);
+}
+
+.bg-primary {
+  background-color: var(--primary);
+}
+
+.bg-secondary {
+  background-color: var(--secondary);
+}
+
+.bg-soft {
+  background-color: var(--soft);
+}
+
+.bg-mint {
+  background-color: var(--mint);
+}
+
+/* Gradient Utilities */
+.bg-grad {
+  background-image: linear-gradient(to bottom right, var(--soft), var(--secondary));
+}
+
+.bg-grad-primary {
+  background-image: linear-gradient(to right, var(--primary), var(--mint));
+}
+
+.bg-grad-secondary {
+  background-image: linear-gradient(to right, var(--secondary), var(--primary));
+}
+
+/* Smooth Transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
