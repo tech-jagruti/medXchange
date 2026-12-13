@@ -141,8 +141,11 @@ export default function DistMedicines() {
                   <td className="py-4 px-4">
                     <div className="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 border border-gray-200">
                       {med.image ? (
-                        <img src={`http://localhost:5000${med.image}`} alt={med.name} className="w-full h-full object-cover" />
-                      ) : (
+<img
+  src={`https://medxchange-akx0.onrender.com${med.image}`}
+  alt={med.name}
+  className="w-full h-full object-cover"
+/>                      ) : (
                         <div className="w-full h-full flex items-center justify-center text-gray-400">
                           <Package size={20} />
                         </div>
@@ -189,8 +192,11 @@ export default function DistMedicines() {
               <div className="flex gap-4">
                 <div className="w-16 h-16 rounded-lg overflow-hidden bg-white border border-gray-200 shrink-0">
                   {med.image ? (
-                    <img src={`http://localhost:5000${med.image}`} alt={med.name} className="w-full h-full object-cover" />
-                  ) : (
+<img
+  src={`https://medxchange-akx0.onrender.com${med.image}`}
+  alt={med.name}
+  className="w-full h-full object-cover"
+/>                  ) : (
                     <div className="w-full h-full flex items-center justify-center text-gray-400">
                       <Package size={24} />
                     </div>
@@ -262,8 +268,7 @@ export default function DistMedicines() {
                     {editingMed.image && (
                       <div className="w-12 h-12 rounded-lg overflow-hidden border border-gray-300">
                         <img 
-                          src={typeof editingMed.image === 'string' ? `http://localhost:5000${editingMed.image}` : URL.createObjectURL(editingMed.image)} 
-                          alt="Preview" className="w-full h-full object-cover" 
+src={typeof editingMed.image === 'string' ? `https://medxchange-akx0.onrender.com${editingMed.image}` : URL.createObjectURL(editingMed.image)}                          alt="Preview" className="w-full h-full object-cover" 
                         />
                       </div>
                     )}

@@ -69,8 +69,7 @@ const AdminProducts = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredProducts.map((p) => {
             const stock = p.stock_quantity !== undefined ? p.stock_quantity : p.stock;
-            const imageUrl = p.image ? `http://localhost:5000/uploads/medicines/${p.image}` : null;
-            
+const imageUrl = p.image ? `https://medxchange-akx0.onrender.com/uploads/medicines/${p.image}` : null;            
             return (
             <div key={p._id || p.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all group overflow-hidden flex flex-col h-full">
               {/* Image Section */}

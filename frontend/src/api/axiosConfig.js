@@ -2,7 +2,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000/api", 
+baseURL: "https://medxchange-akx0.onrender.com/api",
 });
 
 // Get token from localStorage - unify to 'token' key

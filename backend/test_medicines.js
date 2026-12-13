@@ -2,7 +2,7 @@ const axios = require('axios');
 const path = require('path');
 const fs = require('fs');
 
-const BASE_URL = 'http://localhost:5000/api';
+const BASE_URL = 'https://medxchange-akx0.onrender.com/api';
 // You'll need to manually paste a valid token here or automate login
 const CONTACT_TOKEN = ''; 
 

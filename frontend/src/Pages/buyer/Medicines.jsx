@@ -182,8 +182,11 @@ const Medicines = () => {
             <div className="flex justify-between items-start mb-4">
               <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center overflow-hidden border border-slate-100">
                 {medicine.image ? (
-                  <img src={`http://localhost:5000${medicine.image}`} alt={medicine.name} className="w-full h-full object-cover" />
-                ) : (
+<img
+  src={`https://medxchange-akx0.onrender.com${medicine.image}`}
+  alt={medicine.name}
+  className="w-full h-full object-cover"
+/>                ) : (
                   <Package size={24} className="text-[#016B61]" />
                 )}
               </div>
