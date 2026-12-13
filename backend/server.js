@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -21,18 +22,35 @@ const buyerConnectionRoutes = require('./routes/buyer/connectionRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// --- CORS Configuration ---
+const allowedOrigins = [
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'https://med-xchange.vercel.app'
+];
+
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:5174'],
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Cache-Control', 'Pragma']
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: [
+        'Content-Type',
+        'Authorization',
+        'Cache-Control',
+        'Pragma'
+    ]
 }));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ✅ FIX: Use absolute path for static uploads — prevents "file not found" when
-//    server is started from a different working directory
+// --- Static Uploads Configuration ---
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // --- Route Registration ---
@@ -46,11 +64,16 @@ if (typeof cartRoutes === 'function') app.use('/api/buyer/cart', cartRoutes);
 if (typeof paymentRoutes === 'function') app.use('/api/payments', paymentRoutes);
 if (typeof searchRoutes === 'function') app.use('/api/buyer', searchRoutes);
 if (typeof adminRoutes === 'function') app.use('/api/admin', adminRoutes);
+
 app.use('/api/distributor/connections', distConnectionRoutes);
 app.use('/api/buyer/connections', buyerConnectionRoutes);
 
-app.get('/', (req, res) => res.send("MedXchange API Running 🚀"));
+// --- Health Check ---
+app.get('/', (req, res) => {
+    res.send('MedXchange API Running 🚀');
+});
 
+// --- Start Server ---
 app.listen(PORT, () => {
     console.log(`🚀 Server is running on port ${PORT}`);
     console.log(`📁 Uploads served from: ${path.join(__dirname, 'uploads')}`);
